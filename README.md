@@ -14,7 +14,9 @@ Requer R 4.1 ou mais novo e o pacote `jsonlite`. Leva cerca de 40 segundos, quas
 
 Conferência de 30/12/2026, com os mesmos dados e a mesma regra para o Brent e o CPI dos EUA: trajetórias, faixas e decomposição iguais às do FPAS até a segunda casa decimal (maior diferença nas trajetórias: 0,002).
 
-**Duas diferenças propositais.** A primeira é a trajetória do Brent (ver Premissas). A segunda: não há CPI dos EUA de outubro de 2025, e o 4º trimestre fica incompleto. O FPAS v1.37.1 calcula o CPI do 1º trimestre de 2026 contra o 3º de 2025 e anualiza dois trimestres como se fossem um (6,2% em vez de cerca de 3%). Aqui o dado fica em branco e o filtro o estima. Efeito dela em 30/12/2026: juro neutro do 3º tri de 6,34% para 6,39%; Selic projetada até 0,04 p.p. maior.
+**Uma diferença proposital:** a trajetória do Brent (ver Premissas).
+
+**CPI dos EUA.** Não houve divulgação em outubro de 2025. Um mês isolado sem dado recebe a média dos dois anteriores, em nível, como no FPAS desde a v1.38.0 (ADR 0082). Até 31/12/2026, aqui o trimestre ficava em branco, e o filtro o estimava. Na troca, a maior diferença na projeção foi de 0,01 p.p., na Selic.
 
 Mudou a calibração ou uma equação no FPAS? É preciso repetir aqui, na seção 1 do script.
 

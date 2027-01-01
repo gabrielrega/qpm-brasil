@@ -395,9 +395,10 @@ montar_base <- function(b, fim) {
   base$E12 <- continua(em(trimestral(mensal(b$focus_12m)), n))
 
   # Juros e câmbio. Câmbio real bilateral = PTAX * CPI dos EUA / IPCA
+  eua_cpi <- preencher_cpi(b$eua_cpi)
   base$RS <- continua(em(trimestral(b$selic), n))
   p_br <- b$ipca; p_br$valor <- cumprod(1 + p_br$valor / 100)
-  z <- trimestral(junta(junta(b$ptax, b$eua_cpi, `*`), p_br, `/`))
+  z <- trimestral(junta(junta(b$ptax, eua_cpi, `*`), p_br, `/`))
   base$L_Z <- 100 * log(em(z, n) / em(z, ini))
   base$PTAX <- em(trimestral(b$ptax), n)
   base$L_S <- 100 * log(base$PTAX)
@@ -409,15 +410,27 @@ montar_base <- function(b, fim) {
   base$SPR <- em(trimestral(b$spread), n)
 
   # Externo. Variação do CPI contra o trimestre-calendário anterior: se um dos
-  # dois estiver incompleto (out/2025, sem CPI), fica sem dado
+  # dois estiver incompleto, fica sem dado
   pus <- setNames(b$eua_pib$valor, tri_data(b$eua_pib$data))
   pot <- setNames(b$eua_potencial$valor, tri_data(b$eua_potencial$data))
   base$L_GDP_RW_GAP <- 100 * log(em(pus, n) / em(pot, n))
-  cpi <- trimestral(b$eua_cpi)
+  cpi <- trimestral(eua_cpi)
   base$DLA_CPI_RW <- 400 * log(em(cpi, n) / em(cpi, n - 1))
   base$RS_RW <- continua(em(trimestral(b$eua_juro), n))
   base$L_POIL <- 100 * log(em(trimestral(mensal(b$brent)), n))
   base
+}
+
+# CPI dos EUA de mês sem divulgação: média dos dois meses anteriores, em nível.
+# Só para falha isolada; duas seguidas, ou o mês que ainda não saiu, ficam em branco.
+# Mesma regra do FPAS (ADR 0082)
+preencher_cpi <- function(d) {
+  meses <- seq(min(d$data), max(d$data), by = "month")
+  v <- d$valor[match(meses, d$data)]; k <- length(v)
+  ant1 <- c(NA, v)[seq_len(k)]; ant2 <- c(NA, NA, v)[seq_len(k)]; prox <- c(v[-1], NA)
+  falta <- is.na(v) & !is.na(ant1) & !is.na(ant2) & !is.na(prox)
+  v[falta] <- (ant1[falta] + ant2[falta]) / 2
+  serie(meses, v)
 }
 
 # Repete a última cotação nos dias úteis que faltam até o fim do trimestre q

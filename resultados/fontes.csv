@@ -11,7 +11,7 @@
 "selic","BCB SGS 4189, Selic efetiva, média mensal","2026-12-01","baixada"
 "selic_meta","BCB SGS 432, meta Selic","2027-01-27","baixada"
 "ptax","BCB SGS 3698, PTAX venda, média mensal","2026-11-01","baixada"
-"ptax_dia","BCB SGS 1, PTAX venda, diária","2026-12-30","baixada"
+"ptax_dia","BCB SGS 1, PTAX venda, diária","2026-12-31","baixada"
 "primario","BCB SGS 5793, NFSP primária, 12 meses, % do PIB","2026-11-01","baixada"
 "divida","BCB SGS 13762, dívida bruta, % do PIB","2026-11-01","baixada"
 "spread","BCB SGS 20783, spread médio do crédito","2026-11-01","baixada"
